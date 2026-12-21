@@ -1,0 +1,80 @@
+[
+  {
+    "id": "Q1",
+    "question": "Delivered orders after cleaning (all 16 weeks)",
+    "answer": "316,981",
+    "sql": "SELECT count(*) AS delivered_orders FROM delivered;"
+  },
+  {
+    "id": "Q2",
+    "question": "Net GMV (GMV minus refunds) by city since launch, ranked",
+    "answer": "1. Bengaluru ₹32,123,771.74 (₹3.21 Cr) · 2. Mumbai ₹29,164,027.49 (₹2.92 Cr) · 3. Gurugram ₹17,017,372.66 (₹1.70 Cr) · 4. Hyderabad ₹16,815,852.52 (₹1.68 Cr)",
+    "sql": "SELECT rank() OVER (ORDER BY sum(gmv - refund_amount) DESC) AS rank,\n       city,\n       round(sum(gmv), 2)                 AS gmv,\n       round(sum(refund_amount), 2)       AS refunds,\n       round(sum(gmv - refund_amount), 2) AS net_gmv\nFROM delivered WHERE since_launch\nGROUP BY city ORDER BY rank;"
+  },
+  {
+    "id": "Q3",
+    "question": "Share of orders since launch that are night orders (%)",
+    "answer": "16.89% (29,343 of 173,726)",
+    "sql": "SELECT count(*) FILTER (WHERE is_night) AS night_orders,\n       count(*) AS all_orders,\n       round(100.0 * count(*) FILTER (WHERE is_night) / count(*), 2) AS night_share_pct\nFROM delivered WHERE since_launch;"
+  },
+  {
+    "id": "Q4",
+    "question": "Average order value (GMV) of night and day orders since launch",
+    "answer": "Night ₹475.08 · Day ₹575.30",
+    "sql": "SELECT CASE WHEN is_night THEN 'Night' ELSE 'Day' END AS band,\n       count(*) AS orders,\n       round(avg(gmv), 2) AS aov\nFROM delivered WHERE since_launch\nGROUP BY 1 ORDER BY 1 DESC;"
+  },
+  {
+    "id": "Q5",
+    "question": "On-time % (delivered within the promised minutes) for night and day orders since launch",
+    "answer": "Night 80.31% · Day 66.58%",
+    "sql": "SELECT CASE WHEN is_night THEN 'Night' ELSE 'Day' END AS band,\n       count(*) AS orders,\n       round(100.0 * avg(CASE WHEN delivered_minutes <= promised_minutes THEN 1 ELSE 0 END), 2) AS on_time_pct\nFROM delivered WHERE since_launch\nGROUP BY 1 ORDER BY 1 DESC;"
+  },
+  {
+    "id": "Q6",
+    "question": "Contribution margin per order, night and day, since launch (incl. store-nights with no orders)",
+    "answer": "Night -₹21.52 · Day ₹97.17",
+    "sql": "-- Net revenue = 22% x (GMV - discount) + delivery fee (cost sheet). Store cost total is taken from every\n-- night-enabled store-night since launch, so a store-night with zero orders would still be charged.\nWITH variable AS (\n  SELECT is_night, count(*) AS orders, sum(margin_before_store_cost) AS variable_margin\n  FROM order_margin WHERE since_launch GROUP BY 1\n), store AS (\n  SELECT sum(night_store_cost) AS total_store_cost, count(*) AS store_nights,\n         count(*) FILTER (WHERE night_orders = 0) AS empty_store_nights\n  FROM store_night_cost\n)\nSELECT CASE WHEN v.is_night THEN 'Night' ELSE 'Day' END AS band,\n       v.orders,\n       round(v.variable_margin / v.orders, 2) AS margin_before_store_cost,\n       CASE WHEN v.is_night THEN s.store_nights ELSE 0 END AS store_nights,\n       CASE WHEN v.is_night THEN s.empty_store_nights ELSE 0 END AS empty_store_nights,\n       CASE WHEN v.is_night THEN s.total_store_cost ELSE 0 END AS store_cost,\n       round((v.variable_margin - CASE WHEN v.is_night THEN s.total_store_cost ELSE 0 END) / v.orders, 2) AS cm_per_order,\n       round(v.variable_margin - CASE WHEN v.is_night THEN s.total_store_cost ELSE 0 END, 0) AS cm_total\nFROM variable v CROSS JOIN store s ORDER BY 1 DESC;"
+  },
+  {
+    "id": "Q7",
+    "question": "City with the most negative contribution margin per night order (since launch)",
+    "answer": "Hyderabad (-₹52.14 per night order; next Gurugram -₹50.65)",
+    "sql": "WITH variable AS (\n  SELECT city, count(*) AS night_orders, sum(margin_before_store_cost) AS variable_margin\n  FROM order_margin WHERE is_night AND since_launch GROUP BY 1\n), store AS (\n  SELECT city, sum(night_store_cost) AS store_cost FROM store_night_cost GROUP BY 1\n)\nSELECT rank() OVER (ORDER BY (v.variable_margin - s.store_cost) / v.night_orders) AS rank,\n       v.city, v.night_orders,\n       round((v.variable_margin - s.store_cost) / v.night_orders, 2) AS cm_per_night_order\nFROM variable v JOIN store s USING (city) ORDER BY rank;"
+  },
+  {
+    "id": "Q8",
+    "question": "Night repeat rate: of customers with a night order since launch, % with 2 or more",
+    "answer": "85.72% (7,687 of 8,968)",
+    "sql": "WITH per_customer AS (\n  SELECT customer_id, count(*) AS night_orders\n  FROM delivered WHERE is_night AND since_launch GROUP BY 1\n)\nSELECT count(*) AS night_customers,\n       count(*) FILTER (WHERE night_orders >= 2) AS repeat_customers,\n       round(100.0 * count(*) FILTER (WHERE night_orders >= 2) / count(*), 2) AS night_repeat_rate_pct\nFROM per_customer;"
+  },
+  {
+    "id": "Q9",
+    "question": "Refund rate (refunded GMV as % of GMV), night and day, since launch",
+    "answer": "Night 2.72% · Day 1.81%",
+    "sql": "SELECT CASE WHEN is_night THEN 'Night' ELSE 'Day' END AS band,\n       round(sum(refund_amount), 2) AS refunded_gmv,\n       round(sum(gmv), 2) AS gmv,\n       round(100.0 * sum(refund_amount) / sum(gmv), 2) AS refund_rate_pct,\n       round(100.0 * avg(CASE WHEN refund_amount > 0 THEN 1 ELSE 0 END), 2) AS orders_refunded_pct\nFROM delivered WHERE since_launch\nGROUP BY 1 ORDER BY 1 DESC;"
+  },
+  {
+    "id": "Q10",
+    "question": "Duplicate order rows removed",
+    "answer": "3,685 (2,142 same-system + 1,543 cross-system)",
+    "sql": "WITH groups AS (\n  SELECT order_id, count(*) AS n, count(DISTINCT source_system) AS systems,\n         bool_or(is_refund_row) AS is_refund\n  FROM stg_no_test GROUP BY 1 HAVING count(*) > 1\n)\nSELECT CAST(sum(n - 1) AS BIGINT) AS duplicate_rows_removed,\n       CAST(sum(n - 1) FILTER (WHERE systems = 1) AS BIGINT) AS same_system,\n       CAST(sum(n - 1) FILTER (WHERE systems > 1) AS BIGINT) AS cross_system,\n       CAST(sum(n - 1) FILTER (WHERE is_refund) AS BIGINT)   AS of_which_refund_rows,\n       (SELECT count(*) FROM stg_no_test) - (SELECT count(*) FROM stg_dedup) AS check_rows_before_minus_after,\n       (SELECT count(*) - count(DISTINCT order_id) FROM stg_orders) AS duplicate_rows_incl_test\nFROM groups;"
+  },
+  {
+    "id": "Q11",
+    "question": "Raw rows with timestamps in UTC",
+    "answer": "102,224 of 340,249",
+    "sql": "SELECT count(*) FILTER (WHERE is_utc) AS utc_rows,\n       count(*) AS raw_rows,\n       count(*) FILTER (WHERE is_utc AND NOT is_test) AS utc_rows_excluding_test,\n       count(*) FILTER (WHERE is_utc AND source_system <> 'legacy_pos') AS utc_rows_not_legacy\nFROM stg_orders;"
+  },
+  {
+    "id": "Q12",
+    "question": "Experiment: night orders per assigned user since launch, by group, and % lift",
+    "answer": "Free delivery 0.7467 · Control 0.6501 · Lift +14.85%",
+    "sql": "WITH users AS (\n  SELECT experiment_group, count(*) AS assigned_users FROM experiment GROUP BY 1\n), night AS (\n  SELECT experiment_group, count(*) AS night_orders\n  FROM delivered WHERE is_night AND since_launch GROUP BY 1\n), rates AS (\n  SELECT u.experiment_group, u.assigned_users, coalesce(n.night_orders, 0) AS night_orders,\n         coalesce(n.night_orders, 0) / u.assigned_users AS per_user\n  FROM users u LEFT JOIN night n USING (experiment_group)\n)\nSELECT experiment_group, assigned_users, night_orders,\n       round(per_user, 4) AS night_orders_per_user,\n       round(100 * (per_user / (SELECT per_user FROM rates WHERE experiment_group = 'control') - 1), 2) AS lift_vs_control_pct\nFROM rates ORDER BY experiment_group;"
+  },
+  {
+    "id": "Q6b",
+    "question": "Sensitivity for Q6: how much the refund treatment moves night and day margin",
+    "answer": "Night: refund lowers goods margin -₹24.36, full cash loss -₹34.44 · Day: refund lowers goods margin ₹94.88, full cash loss ₹86.76",
+    "sql": "SELECT CASE WHEN is_night THEN 'Night' ELSE 'Day' END AS band,\n       round(avg(contribution_margin), 2) AS cm_cost_sheet,\n       round(avg(contribution_margin - refund_hit_goods_margin), 2) AS cm_refund_lowers_goods_margin,\n       round(avg(contribution_margin - refund_hit_full_cash), 2) AS cm_refund_full_cash_loss\nFROM order_margin WHERE since_launch\nGROUP BY 1 ORDER BY 1 DESC;"
+  }
+]

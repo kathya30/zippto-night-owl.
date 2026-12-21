@@ -1,0 +1,8 @@
+step,label,rows
+1,Raw rows,340249
+2,minus test rows,-917
+3,minus duplicate rows,-3685
+4,minus refund rows (netted onto orders),-10005
+5,= real orders,325642
+6,  of which cancelled,8661
+7,  of which delivered,316981

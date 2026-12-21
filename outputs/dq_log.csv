@@ -1,0 +1,19 @@
+item,issue,detail,rows_affected,action
+1,Test orders,"is_test=True, customer C_TEST_QA, order id T..., GMV Rs 1; all three flags agree",917,Removed
+2,Test-flag agreement,rows where the three test signals disagree,0,"None found, so no judgement call needed"
+3,Same-system duplicates,same order_id twice from the same source system (rows removed),2142,Kept one row per order_id
+4,Cross-system duplicates,same order logged by app (IST) and legacy_pos (UTC) (rows removed),1543,Kept the app row
+5,Cross-system clock check,cross-system pairs 5h30 apart in raw clocks and identical after +5:30,1543,Confirms legacy_pos is UTC
+6,Duplicate copies that disagree,duplicate groups that differ on any value after the fixes,0,Dropping copies loses nothing
+7,City spellings,rows whose raw city is not one of the 4 canonical names (13 raw variants),102359,Mapped to 4 cities
+8,City vs store prefix,cleaned rows whose city disagrees with the store city,0,None found; mapping verified
+9,UTC timestamps,"raw rows stamped in UTC (all legacy_pos rows, ending in Z)",102224,Converted to IST (+5:30)
+10,UTC rows that would change bucket,clean orders whose night/day flag flips without the fix,16043,Fixed by item 9
+11,Refund rows,"status REFUNDED, id <order>-R, negative GMV (after dedup)",10005,Not orders; amount netted onto the parent order
+12,Refund timing,refunds whose own timestamp falls in a different night/day bucket than the parent order,4303,Refund booked at the parent order's hour
+13,Orphan refunds,refund rows with no parent order,0,None found
+14,Cancelled orders,"no delivery time, no revenue",8661,Kept for cancel rate; excluded from GMV and margin
+15,Night-time rows at non-night stores,00:00-04:00 IST rows at stores without night service (after dedup),1251,"All are refund rows stamped 6h after day orders (1251 refund rows); fixed by item 12, 0 delivered orders left"
+16,Night-time rows before launch,00:00-04:00 IST rows dated before 28 Sep (after dedup),1461,"All are refund rows (1461); fixed by item 12, 0 delivered orders left"
+17,Delivered orders missing a delivery time,DELIVERED rows with no delivered_minutes,0,None found
+18,Customers missing from experiment,clean orders whose customer has no experiment assignment,0,None found

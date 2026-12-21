@@ -1,0 +1,11 @@
+metric,pandas,sql,match
+delivered_orders,316981.0,316981.0,True
+post_launch_night_orders,29343.0,29343.0,True
+night_share_pct,16.89,16.89,True
+aov_night,475.08,475.08,True
+aov_day,575.3,575.3,True
+cm_night,-21.52,-21.52,True
+cm_day,97.17,97.17,True
+net_gmv_total_post,95121024.41,95121024.41,True
+refund_rate_night,2.72,2.72,True
+lift_pct,14.85,14.85,True

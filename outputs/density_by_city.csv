@@ -1,0 +1,5 @@
+city,orders_per_store_night,min_orders,max_orders,empty_store_nights,vm_per_order_fee25,vm_per_order_free,breakeven_orders_fee25,breakeven_orders_free
+Bengaluru,45.0,24,66,0,61.83,38.37,37.2,59.9
+Gurugram,23.4,10,35,0,61.08,36.49,37.7,63.0
+Hyderabad,22.6,12,34,0,63.28,37.31,36.3,61.6
+Mumbai,40.1,21,61,0,61.93,36.47,37.1,63.1
