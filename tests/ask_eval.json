@@ -1,0 +1,114 @@
+[
+ {
+  "q": "How many delivered orders are there after cleaning across all 16 weeks?",
+  "expect": [
+   316981
+  ]
+ },
+ {
+  "q": "Net GMV by city since launch",
+  "expect": [
+   32123771.74,
+   29164027.49,
+   17017372.66,
+   16815852.52
+  ]
+ },
+ {
+  "q": "What share of orders since launch are night orders?",
+  "expect": [
+   16.89
+  ]
+ },
+ {
+  "q": "Average order value of night and day orders",
+  "expect": [
+   475.08,
+   575.3
+  ]
+ },
+ {
+  "q": "On-time % for night vs day orders since launch",
+  "expect": [
+   80.31,
+   66.58
+  ]
+ },
+ {
+  "q": "Contribution margin per order night and day since launch",
+  "expect": [
+   -21.52,
+   97.17
+  ]
+ },
+ {
+  "q": "Which city has the most negative margin per night order?",
+  "expect": [
+   -52.14
+  ]
+ },
+ {
+  "q": "Night repeat rate since launch",
+  "expect": [
+   85.72
+  ]
+ },
+ {
+  "q": "Refund rate for night and day orders since launch",
+  "expect": [
+   2.72,
+   1.81
+  ]
+ },
+ {
+  "q": "Night orders per assigned user in free delivery vs control",
+  "expect": [
+   0.7467,
+   0.6501
+  ]
+ },
+ {
+  "q": "How many night orders did Mumbai get since launch?",
+  "expect": [
+   8973
+  ]
+ },
+ {
+  "q": "Night orders per store-night by city",
+  "expect": [
+   45.0,
+   40.1,
+   23.4,
+   22.6
+  ]
+ },
+ {
+  "q": "Cancel rate for night and day since launch",
+  "expect": [
+   4.1,
+   2.49
+  ]
+ },
+ {
+  "q": "Night orders by hour",
+  "expect": [
+   12281,
+   8796,
+   5303,
+   2963
+  ]
+ },
+ {
+  "q": "Total margin from night orders in Hyderabad",
+  "expect": [
+   -263896
+  ]
+ },
+ {
+  "q": "Weekly night orders trend",
+  "expect": [
+   3946,
+   3538
+  ]
+ }
+]
