@@ -1,0 +1,4 @@
+night_user,customers,pre_day_orders_pw,post_day_orders_pw,change,vs_never,p_vs_never
+light (1-2),3337,0.427,0.43,0.003,-0.0018,0.7631
+never,33032,0.425,0.43,0.0048,0.0,
+regular (3+),5631,0.435,0.43,-0.0047,-0.0095,0.0449

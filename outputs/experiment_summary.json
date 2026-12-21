@@ -1,0 +1,32 @@
+{
+  "srm": {
+    "treatment": 21098,
+    "control": 20902,
+    "chi2_p": 0.339
+  },
+  "novelty": {
+    "rel_lift_slope_pct_points_per_week": -4.21,
+    "rel_lift_slope_p": 0.0022,
+    "abs_lift_slope_per_100_per_week": -0.333,
+    "abs_lift_slope_p": 0.0018,
+    "lift_weeks_1_2_per_100": 2.52,
+    "lift_weeks_7_8_per_100": 0.3,
+    "early_minus_late_p": 0.0,
+    "projected_week_lift_hits_zero": 8.1
+  },
+  "power": {
+    "mde_night_orders_per_user": 0.0424,
+    "mde_rel_pct": 6.5
+  },
+  "habit": {
+    "week1_night_users": {
+      "control": 1382,
+      "free_delivery": 1809
+    },
+    "still_ordering_weeks_7_8_pct": {
+      "control": 54.8,
+      "free_delivery": 52.6
+    },
+    "p": 0.2158
+  }
+}

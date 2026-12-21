@@ -1,0 +1,16 @@
+city,model,mape_pct
+All cities,mean_14,2.94
+All cities,seasonal_naive_7,3.91
+All cities,holt_winters,3.27
+Bengaluru,mean_14,6.27
+Bengaluru,seasonal_naive_7,6.29
+Bengaluru,holt_winters,5.96
+Gurugram,mean_14,5.82
+Gurugram,seasonal_naive_7,7.56
+Gurugram,holt_winters,7.19
+Hyderabad,mean_14,9.15
+Hyderabad,seasonal_naive_7,9.47
+Hyderabad,holt_winters,9.67
+Mumbai,mean_14,9.95
+Mumbai,seasonal_naive_7,9.08
+Mumbai,holt_winters,9.99

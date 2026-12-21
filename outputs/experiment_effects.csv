@@ -1,0 +1,10 @@
+metric,control,free_delivery,diff,ci_low,ci_high,p,rel_lift_pct,unit,holm_significant
+Night conversion (share of users with 1+ night order),21.18,21.53,0.35,-0.43,1.14,0.3773,1.65,pp,False
+Night orders per user (8 weeks),0.6501,0.7467,0.0966,0.067,0.1262,0.0,14.86,,True
+Day orders per user (spillover),3.4213,3.4539,0.0326,-0.026,0.0912,0.2752,0.95,,False
+"Night orders per user, CUPED (variance cut 0%)",0.6501,0.7467,0.0966,0.067,0.1262,0.0,14.86,,True
+"All orders per user, CUPED (variance cut 32%)",4.0714,4.2006,0.1334,0.0794,0.1874,0.0,3.28,,True
+Night AOV,474.54,475.54,0.99,-4.22,6.33,0.717,0.21,₹,False
+"Night margin per order, before store cost",61.99,37.26,-24.73,-25.81,-23.57,0.0005,-39.89,₹,True
+"Night margin per user, before store cost",40.3,27.82,-12.48,-14.16,-10.8,0.0,-30.97,₹,True
+"Total margin per user, all hours, before store cost",371.84,364.37,-7.47,-13.77,-1.16,0.0204,-2.01,₹,False

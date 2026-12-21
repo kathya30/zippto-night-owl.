@@ -1,0 +1,5 @@
+promo,experiment_group,orders,avg_discount,aov,vm_per_order,margin_given_up
+NIGHT15,control,2480,60.13,475.78,51.44,32805.0
+NIGHT15,free_delivery,2837,59.56,469.32,25.15,37172.0
+none,control,11109,0.0,474.27,64.34,0.0
+none,free_delivery,12917,0.0,476.9,39.92,0.0
