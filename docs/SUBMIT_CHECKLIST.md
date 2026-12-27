@@ -6,7 +6,7 @@ Submissions close Sun 27 Dec, 11:59 PM IST. The AI walkthrough link comes 1 to 2
 2. **Access (1 min):** in the Claude GitHub App settings, add `zippto-night-owl` to the repositories Claude can use, then tell Claude it's done. Claude pushes the 5 commits and reads the repo back.
    - **If the app access doesn't work:** download `zippto-night-owl.bundle` from this task, then in a terminal in the folder where you saved it:
      ```bash
-     git clone zippto-night-owl.bundle zippto-night-owl && cd zippto-night-owl && git remote set-url origin https://github.com/kathya30/zippto-night-owl.git && git push -u origin main
+     git clone zippto-night-owl.bundle zippto-night-owl && cd zippto-night-owl && git remote set-url origin https://github.com/kathya30/zippto-night-owl. && git push -u origin main
      ```
      Git asks you to sign in to GitHub once. This keeps all 5 commits and their history.
 3. **Dashboard (5 min):** at share.streamlit.io, sign in with GitHub, click **Create app**, pick `zippto-night-owl`, branch `main`, main file `app/streamlit_app.py`, Python 3.12, then **Deploy**. Open the link in an incognito window and try a filter.

@@ -217,7 +217,7 @@ def build():
     # ---------- Title + memo ----------
     d.h1("Zippto Night Owl: do late-night orders make or lose money, and does free delivery build a habit?")
     d.p(f"**Parcha Kathyayani** · India AI Open Round 2 · Data Analyst (Gen AI) · Build. "
-        f"Dashboard: {LINKS['dashboard']} · Repo: {LINKS['repo']}")
+        f"Dashboard: [{LINKS['dashboard']}]({LINKS['dashboard']}) · Repo: [{LINKS['repo']}]({LINKS['repo']})")
     d.p(f"Data: Zippto v1.1 dataset, {int(rec.rows[0]):,} raw order rows, 16 weeks (3 Aug to 22 Nov 2026), 4 cities, 28 stores "
         f"(16 night-enabled), 42,000 customers. Night = 00:00 to 04:00 IST, launched 28 Sep 2026 (week 9).")
     d.h2("1. CFO memo")
