@@ -6,7 +6,8 @@ Zippto launched 00:00-04:00 IST delivery in 4 cities and waived the night fee fo
 
 | | |
 |---|---|
-| **Live dashboard** | `<STREAMLIT_LINK>` |
+| **Live dashboard** | [https://zippto-night-owl-86tsdwasazfvj4xz6mcbrs.streamlit.app/](https://zippto-night-owl-86tsdwasazfvj4xz6mcbrs.streamlit.app/) |
+| **Repo** | [https://github.com/kathya30/zippto-night-owl.](https://github.com/kathya30/zippto-night-owl.) |
 | **Report + CFO memo** | [`report/REPORT.pdf`](report/REPORT.pdf) · memo only: [`report/CFO_MEMO.pdf`](report/CFO_MEMO.pdf) |
 | **The 12 answers** | [`outputs/answers_12.csv`](outputs/answers_12.csv), queries in [`sql/05_questions.sql`](sql/05_questions.sql) |
 

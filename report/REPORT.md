@@ -1,6 +1,6 @@
 # Zippto Night Owl: do late-night orders make or lose money, and does free delivery build a habit?
 
-**Parcha Kathyayani** · India AI Open Round 2 · Data Analyst (Gen AI) · Build. Dashboard: <STREAMLIT_LINK> · Repo: <GITHUB_LINK>
+**Parcha Kathyayani** · India AI Open Round 2 · Data Analyst (Gen AI) · Build. Dashboard: https://zippto-night-owl-86tsdwasazfvj4xz6mcbrs.streamlit.app/ · Repo: https://github.com/kathya30/zippto-night-owl.
 
 Data: Zippto v1.1 dataset, 340,249 raw order rows, 16 weeks (3 Aug to 22 Nov 2026), 4 cities, 28 stores (16 night-enabled), 42,000 customers. Night = 00:00 to 04:00 IST, launched 28 Sep 2026 (week 9).
 

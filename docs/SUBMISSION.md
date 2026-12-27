@@ -1,10 +1,10 @@
 # Submission form
 
-**Repository with your SQL or notebook:** your public GitHub repo URL (create it after 21 Dec, push the folder).
+**Repository with your SQL or notebook:** https://github.com/kathya30/zippto-night-owl.
 
-**Live dashboard link:** your Streamlit Community Cloud URL (main file `app/streamlit_app.py`). Check it opens in an incognito window.
+**Live dashboard link:** https://zippto-night-owl-86tsdwasazfvj4xz6mcbrs.streamlit.app/ (main file `app/streamlit_app.py`). Check it opens in an incognito window.
 
-**Report link:** the GitHub link to `report/REPORT.pdf`, or upload the PDF to Google Drive and set it to "Anyone with the link can view". The CFO memo is page 1.
+**Report link:** https://github.com/kathya30/zippto-night-owl./blob/main/report/REPORT.pdf (or upload the PDF to Google Drive and set it to "Anyone with the link can view"). The CFO memo is page 1.
 
 **What you built, in 3 lines (under 600 characters):**
 
@@ -16,6 +16,5 @@
 - [ ] Report answers all 12 business questions (section 2 + appendix)
 - [ ] CFO memo is in the report (page 1, also `report/CFO_MEMO.pdf`)
 - [ ] Queries in the repo match the numbers in the report (the report is generated from the query outputs)
-- [ ] Replace `<STREAMLIT_LINK>` and `<GITHUB_LINK>`: set them and rebuild the report:
-  `ZIPPTO_DASHBOARD_URL=... ZIPPTO_REPO_URL=... python src/report.py`, and edit the two links at the top of README.md.
+- [x] Dashboard and repo links are in README.md and the report
 - [ ] The declaration checkbox and the Submit button are yours.
